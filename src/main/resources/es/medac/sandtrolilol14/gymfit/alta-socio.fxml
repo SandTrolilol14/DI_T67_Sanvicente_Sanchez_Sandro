@@ -27,6 +27,7 @@
 <?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -205,7 +206,7 @@
                         </HBox>
                         <GridPane hgap="14.0" vgap="10.0">
                             <columnConstraints>
-                                <ColumnConstraints minWidth="140.0" prefWidth="140.0" />
+                                <ColumnConstraints minWidth="118.0" prefWidth="118.0" />
                                 <ColumnConstraints hgrow="ALWAYS" />
                             </columnConstraints>
                             <Label text="Nombre *" GridPane.rowIndex="0" />
@@ -289,18 +290,18 @@
                         </HBox>
                         <GridPane hgap="14.0" vgap="10.0">
                             <columnConstraints>
-                                <ColumnConstraints minWidth="140.0" prefWidth="140.0" />
+                                <ColumnConstraints minWidth="118.0" prefWidth="118.0" />
                                 <ColumnConstraints hgrow="ALWAYS" />
                             </columnConstraints>
                             <Label text="Cuota *" GridPane.rowIndex="0" GridPane.valignment="TOP" />
                             <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                                <HBox spacing="18.0">
+                                <FlowPane hgap="18.0" vgap="8.0">
                                     <RadioButton fx:id="rbBasica" selected="true" text="Básica" toggleGroup="$grupoCuota" />
                                     <RadioButton fx:id="rbPlus" text="Plus" toggleGroup="$grupoCuota" />
                                     <RadioButton fx:id="rbPremium" text="Premium" toggleGroup="$grupoCuota" />
                                     <RadioButton fx:id="rbJoven" text="Joven" toggleGroup="$grupoCuota" />
                                     <RadioButton fx:id="rbSenior" text="Senior" toggleGroup="$grupoCuota" />
-                                </HBox>
+                                </FlowPane>
                                 <Label styleClass="texto-secundario" text="Joven: menores de 26 años · Senior: desde 65 años" />
                             </VBox>
                             <Label text="Clases" GridPane.rowIndex="1" GridPane.valignment="TOP">
@@ -318,7 +319,7 @@
                         </HBox>
                         <GridPane hgap="14.0" vgap="10.0">
                             <columnConstraints>
-                                <ColumnConstraints minWidth="140.0" prefWidth="140.0" />
+                                <ColumnConstraints minWidth="118.0" prefWidth="118.0" />
                                 <ColumnConstraints hgrow="ALWAYS" />
                             </columnConstraints>
                             <Label text="IBAN" GridPane.rowIndex="0" />
@@ -337,7 +338,7 @@
                     <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardar" styleClass="boton-primario" text="Guardar socio">
                         <tooltip><Tooltip text="Guardar socio (Ctrl+S o Intro)" /></tooltip>
                     </Button>
-                    <HBox alignment="CENTER_RIGHT">
+                    <HBox alignment="CENTER">
                         <Button mnemonicParsing="false" onAction="#limpiarFormulario" styleClass="boton-peligro" text="Limpiar formulario...">
                             <tooltip><Tooltip text="Borra lo escrito. Pide confirmación antes." /></tooltip>
                         </Button>
