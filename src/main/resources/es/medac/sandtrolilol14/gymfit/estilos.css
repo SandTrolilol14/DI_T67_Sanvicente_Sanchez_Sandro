@@ -435,3 +435,73 @@
     -fx-border-color: -gf-error;
     -fx-text-fill: -gf-texto;
 }
+
+/* ---------- Barra de herramientas vertical (izquierda) ---------- */
+.barra-lateral {
+    -fx-background-color: -gf-superficie;
+    -fx-border-color: transparent -gf-borde transparent transparent;
+    -fx-padding: 14 8 14 8;
+    -fx-spacing: 6;
+}
+
+.barra-lateral .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 10 4 8 4;
+    -fx-graphic-text-gap: 6;
+    -fx-text-fill: -gf-texto-secundario;
+    -fx-font-size: 12px;
+}
+
+.barra-lateral .button:hover {
+    -fx-background-color: -gf-hover;
+    -fx-text-fill: -gf-texto;
+}
+
+.barra-lateral .icono {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.barra-lateral .separator .line {
+    -fx-border-color: -gf-borde;
+}
+
+/* ---------- Secciones numeradas del formulario ---------- */
+.seccion {
+    -fx-padding: 8 0 4 0;
+    -fx-border-color: transparent transparent -gf-borde transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.seccion-numero {
+    -fx-background-color: -gf-neon;
+    -fx-background-radius: 12;
+    -fx-text-fill: -gf-sobre-neon;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-min-width: 22;
+    -fx-min-height: 22;
+    -fx-alignment: center;
+}
+
+.seccion-titulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gf-texto;
+}
+
+/* El desplazamiento del formulario no debe verse como una caja aparte */
+.scroll-formulario,
+.scroll-formulario > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+/* Con el boton principal a todo el ancho, la accion destructiva va como enlace discreto */
+.botonera .boton-peligro {
+    -fx-border-color: transparent;
+    -fx-padding: 4 6 4 6;
+    -fx-underline: true;
+}
