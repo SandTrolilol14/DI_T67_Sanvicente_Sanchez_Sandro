@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane fx:id="raiz" prefHeight="800.0" prefWidth="1280.0" styleClass="raiz" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="es.medac.sandtrolilol14.gymfit.AltaSocioController">
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoSexo" />
+        <ToggleGroup fx:id="grupoCuota" />
+    </fx:define>
+
+    <!-- ===================== MENUS Y BARRA DE HERRAMIENTAS ===================== -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="_Archivo">
+                    <MenuItem onAction="#nuevoSocio" text="Nuevo socio">
+                        <accelerator><KeyCodeCombination alt="UP" code="N" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <MenuItem onAction="#guardar" text="Guardar socio">
+                        <accelerator><KeyCodeCombination alt="UP" code="S" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#imprimir" text="Imprimir ficha...">
+                        <accelerator><KeyCodeCombination alt="UP" code="P" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <MenuItem onAction="#noDisponible" text="Exportar listado..." />
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#salir" text="Salir">
+                        <accelerator><KeyCodeCombination alt="UP" code="Q" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                </Menu>
+                <Menu text="_Editar">
+                    <MenuItem onAction="#editarSeleccionado" text="Editar socio seleccionado">
+                        <accelerator><KeyCodeCombination alt="UP" code="E" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <MenuItem onAction="#duplicarSeleccionado" text="Duplicar socio seleccionado">
+                        <accelerator><KeyCodeCombination alt="UP" code="D" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#limpiarFormulario" text="Limpiar formulario..." />
+                </Menu>
+                <Menu text="_Socios">
+                    <MenuItem onAction="#buscarSocio" text="Buscar socio">
+                        <accelerator><KeyCodeCombination alt="UP" code="F" control="UP" meta="UP" shift="UP" shortcut="DOWN" /></accelerator>
+                    </MenuItem>
+                    <MenuItem onAction="#verHistorialPagos" text="Ver historial de pagos" />
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#darDeBaja" text="Dar de baja..." />
+                </Menu>
+                <Menu text="_Cuotas">
+                    <MenuItem onAction="#renovarCuota" text="Renovar cuota del socio" />
+                    <MenuItem onAction="#congelarCuota" text="Congelar cuota del socio" />
+                    <MenuItem onAction="#noDisponible" text="Tarifas vigentes" />
+                </Menu>
+                <Menu text="_Informes">
+                    <MenuItem onAction="#noDisponible" text="Listado de socios" />
+                    <MenuItem onAction="#noDisponible" text="Altas del mes" />
+                </Menu>
+                <Menu text="A_yuda">
+                    <MenuItem onAction="#mostrarAtajos" text="Atajos de teclado">
+                        <accelerator><KeyCodeCombination alt="UP" code="F1" control="UP" meta="UP" shift="UP" shortcut="UP" /></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem />
+                    <MenuItem onAction="#acercaDe" text="Acerca de GymFit Manager" />
+                </Menu>
+            </MenuBar>
+
+            <ToolBar styleClass="barra-herramientas">
+                <Button onAction="#nuevoSocio" text="Nuevo">
+                    <graphic><SVGPath content="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" styleClass="icono" /></graphic>
+                    <tooltip><Tooltip text="Nuevo socio (Ctrl+N)" /></tooltip>
+                </Button>
+                <Button onAction="#guardar" text="Guardar">
+                    <graphic><SVGPath content="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" styleClass="icono" /></graphic>
+                    <tooltip><Tooltip text="Guardar socio (Ctrl+S)" /></tooltip>
+                </Button>
+                <Button onAction="#buscarSocio" text="Buscar">
+                    <graphic><SVGPath content="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" styleClass="icono" /></graphic>
+                    <tooltip><Tooltip text="Buscar socio (Ctrl+F)" /></tooltip>
+                </Button>
+                <Button onAction="#imprimir" text="Imprimir">
+                    <graphic><SVGPath content="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" styleClass="icono" /></graphic>
+                    <tooltip><Tooltip text="Imprimir ficha (Ctrl+P)" /></tooltip>
+                </Button>
+                <Separator orientation="VERTICAL" />
+                <Button onAction="#mostrarAtajos" text="Ayuda">
+                    <graphic><SVGPath content="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" styleClass="icono" /></graphic>
+                    <tooltip><Tooltip text="Ayuda y atajos de teclado (F1)" /></tooltip>
+                </Button>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="20.0">
+            <padding><Insets bottom="16.0" left="20.0" right="20.0" top="16.0" /></padding>
+
+            <!-- ===================== FORMULARIO DE ALTA ===================== -->
+            <VBox prefWidth="640.0" minWidth="600.0" spacing="12.0" styleClass="tarjeta">
+                <Label styleClass="titulo" text="Alta de socio" />
+                <Label styleClass="texto-secundario" text="Rellena los datos de arriba abajo. Los campos con * son obligatorios." />
+
+                <!-- Mensaje de error: oculto hasta que falle la validacion -->
+                <HBox fx:id="bannerError" managed="false" spacing="10.0" styleClass="banner-error" visible="false">
+                    <Label styleClass="banner-error-icono" text="!" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblTituloError" styleClass="banner-error-titulo" text="No se ha podido guardar el socio" />
+                        <Label fx:id="lblTextoError" minHeight="-Infinity" styleClass="banner-error-texto" text="Revisa los campos marcados en rojo." wrapText="true" />
+                    </VBox>
+                </HBox>
+
+                <GridPane hgap="14.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150.0" prefWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+
+                    <Label text="Nombre *" GridPane.rowIndex="0" />
+                    <TextField fx:id="txtNombre" promptText="Ej.: Laura" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Apellidos *" GridPane.rowIndex="1" />
+                    <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <TextField fx:id="txtApellido1" promptText="Primer apellido · Ej.: Gómez" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtApellido2" promptText="Segundo apellido · Ej.: Ruiz" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <Label text="Fecha de nacimiento *" GridPane.rowIndex="2" />
+                    <DatePicker fx:id="dpFechaNacimiento" prefWidth="260.0" promptText="dd/mm/aaaa · Ej.: 14/05/2003" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Sexo *" GridPane.rowIndex="3" />
+                    <HBox fx:id="boxSexo" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <RadioButton fx:id="rbHombre" text="Hombre" toggleGroup="$grupoSexo" />
+                        <RadioButton fx:id="rbMujer" text="Mujer" toggleGroup="$grupoSexo" />
+                        <RadioButton fx:id="rbOtro" text="Otro" toggleGroup="$grupoSexo" />
+                    </HBox>
+
+                    <Label text="Provincia *" GridPane.rowIndex="4" />
+                    <ComboBox fx:id="cbProvincia" prefWidth="260.0" promptText="Elige una provincia" visibleRowCount="12" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="A Coruña" />
+                                <String fx:value="Álava" />
+                                <String fx:value="Albacete" />
+                                <String fx:value="Alicante" />
+                                <String fx:value="Almería" />
+                                <String fx:value="Asturias" />
+                                <String fx:value="Ávila" />
+                                <String fx:value="Badajoz" />
+                                <String fx:value="Barcelona" />
+                                <String fx:value="Bizkaia" />
+                                <String fx:value="Burgos" />
+                                <String fx:value="Cáceres" />
+                                <String fx:value="Cádiz" />
+                                <String fx:value="Cantabria" />
+                                <String fx:value="Castellón" />
+                                <String fx:value="Ceuta" />
+                                <String fx:value="Ciudad Real" />
+                                <String fx:value="Córdoba" />
+                                <String fx:value="Cuenca" />
+                                <String fx:value="Gipuzkoa" />
+                                <String fx:value="Girona" />
+                                <String fx:value="Granada" />
+                                <String fx:value="Guadalajara" />
+                                <String fx:value="Huelva" />
+                                <String fx:value="Huesca" />
+                                <String fx:value="Illes Balears" />
+                                <String fx:value="Jaén" />
+                                <String fx:value="La Rioja" />
+                                <String fx:value="Las Palmas" />
+                                <String fx:value="León" />
+                                <String fx:value="Lleida" />
+                                <String fx:value="Lugo" />
+                                <String fx:value="Madrid" />
+                                <String fx:value="Málaga" />
+                                <String fx:value="Melilla" />
+                                <String fx:value="Murcia" />
+                                <String fx:value="Navarra" />
+                                <String fx:value="Ourense" />
+                                <String fx:value="Palencia" />
+                                <String fx:value="Pontevedra" />
+                                <String fx:value="Salamanca" />
+                                <String fx:value="Santa Cruz de Tenerife" />
+                                <String fx:value="Segovia" />
+                                <String fx:value="Sevilla" />
+                                <String fx:value="Soria" />
+                                <String fx:value="Tarragona" />
+                                <String fx:value="Teruel" />
+                                <String fx:value="Toledo" />
+                                <String fx:value="Valencia" />
+                                <String fx:value="Valladolid" />
+                                <String fx:value="Zamora" />
+                                <String fx:value="Zaragoza" />
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Tipo de cuota *" GridPane.rowIndex="5" />
+                    <HBox spacing="18.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                        <RadioButton fx:id="rbBasica" selected="true" text="Básica" toggleGroup="$grupoCuota" />
+                        <RadioButton fx:id="rbPlus" text="Plus" toggleGroup="$grupoCuota" />
+                        <RadioButton fx:id="rbPremium" text="Premium" toggleGroup="$grupoCuota" />
+                        <RadioButton fx:id="rbJoven" text="Joven" toggleGroup="$grupoCuota" />
+                        <RadioButton fx:id="rbSenior" text="Senior" toggleGroup="$grupoCuota" />
+                    </HBox>
+
+                    <Label text="Clases" GridPane.rowIndex="6" GridPane.valignment="TOP">
+                        <GridPane.margin><Insets top="5.0" /></GridPane.margin>
+                    </Label>
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                        <TextField fx:id="txtFiltroClases" promptText="Escribe para buscar una clase · Ej.: Spinning" />
+                        <ListView fx:id="lvClases" minHeight="96.0" prefHeight="112.0" />
+                        <Label fx:id="lblClasesElegidas" styleClass="texto-secundario" text="Ninguna clase marcada. Puedes marcar varias." />
+                    </VBox>
+
+                    <Label text="IBAN (opcional)" GridPane.rowIndex="7" />
+                    <TextField fx:id="txtIban" promptText="Ej.: ES91 2100 0418 4502 0005 1332" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                    <Label text="Comunicaciones" GridPane.rowIndex="8" />
+                    <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                        <CheckBox fx:id="chkBienvenida" selected="true" text="Enviar correo de bienvenida" />
+                        <CheckBox fx:id="chkNovedades" text="Recibir novedades y ofertas" />
+                    </VBox>
+                </GridPane>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Botonera: destructiva a la izquierda y separada; principal a la derecha -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="botonera">
+                    <Button mnemonicParsing="false" onAction="#limpiarFormulario" styleClass="boton-peligro" text="Limpiar formulario...">
+                        <tooltip><Tooltip text="Borra lo escrito. Pide confirmación antes." /></tooltip>
+                    </Button>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button defaultButton="true" mnemonicParsing="false" onAction="#guardar" styleClass="boton-primario" text="Guardar socio">
+                        <tooltip><Tooltip text="Guardar socio (Ctrl+S o Intro)" /></tooltip>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <!-- ===================== TABLA DE SOCIOS ===================== -->
+            <VBox spacing="12.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label styleClass="titulo-2" text="Socios recientes" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="txtBuscarSocio" prefWidth="250.0" promptText="Buscar socio por nombre (Ctrl+F)" />
+                </HBox>
+
+                <TableView fx:id="tablaSocios" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn prefWidth="90.0" text="Nombre">
+                            <cellValueFactory><PropertyValueFactory property="nombre" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="130.0" text="Apellidos">
+                            <cellValueFactory><PropertyValueFactory property="apellidos" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="95.0" text="Nacimiento">
+                            <cellValueFactory><PropertyValueFactory property="fechaTexto" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="85.0" text="Provincia">
+                            <cellValueFactory><PropertyValueFactory property="provincia" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="70.0" text="Cuota">
+                            <cellValueFactory><PropertyValueFactory property="cuota" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="110.0" text="Clases">
+                            <cellValueFactory><PropertyValueFactory property="clasesTexto" /></cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="No hay socios que coincidan con la búsqueda." />
+                    </placeholder>
+                    <!-- Menu contextual: 6 opciones, sin cascadas, la destructiva al final y separada -->
+                    <contextMenu>
+                        <ContextMenu>
+                            <items>
+                                <MenuItem onAction="#editarSeleccionado" text="Editar ficha" />
+                                <MenuItem onAction="#duplicarSeleccionado" text="Duplicar como nuevo socio" />
+                                <MenuItem onAction="#renovarCuota" text="Renovar cuota" />
+                                <MenuItem onAction="#congelarCuota" text="Congelar cuota" />
+                                <MenuItem onAction="#verHistorialPagos" text="Ver historial de pagos" />
+                                <SeparatorMenuItem />
+                                <MenuItem onAction="#darDeBaja" styleClass="menu-peligro" text="Dar de baja..." />
+                            </items>
+                        </ContextMenu>
+                    </contextMenu>
+                </TableView>
+
+                <Label styleClass="texto-secundario" text="Clic derecho sobre un socio para ver sus acciones." />
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ===================== BARRA DE ESTADO ===================== -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="barra-estado">
+            <Label fx:id="lblEstado" text="Listo" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="texto-secundario" text="Ctrl+S guardar · Ctrl+N nuevo · Ctrl+F buscar · F1 ayuda" />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,437 @@
+/*
+ * GymFit Manager - hoja de estilos del rediseno (tema oscuro)
+ *
+ * Paleta (4 colores):
+ *   Grafito       #121417 / #1C1F24  fondo de la ventana / tarjetas
+ *   Gris claro    #E6E8EB  texto principal (sobre #1C1F24: 13,5:1)
+ *   Verde neon    #3DFF8C  accion principal, iconos y seleccion (sobre #1C1F24: 12,5:1;
+ *                          texto #0B0D0F encima: 14,7:1)
+ *   Rojo aviso    #FF6B6B  SOLO errores y acciones destructivas (sobre #1C1F24: 6,0:1)
+ * Neutros de apoyo: gris #9AA3AD (texto secundario, 6,5:1), borde #2E333A.
+ *
+ * Tipografia: Segoe UI (sans serif del sistema en Windows), 14 px; titulos en negrita,
+ * sin mayusculas sostenidas ni signos de exclamacion.
+ */
+
+.root {
+    -gf-fondo: #121417;
+    -gf-superficie: #1C1F24;
+    -gf-superficie-2: #23272D;
+    -gf-hover: #2A2F36;
+    -gf-borde: #2E333A;
+    -gf-texto: #E6E8EB;
+    -gf-texto-secundario: #9AA3AD;
+    -gf-neon: #3DFF8C;
+    -gf-neon-claro: #7DFFB0;
+    -gf-neon-tenue: #3DFF8C33;
+    -gf-sobre-neon: #0B0D0F;
+    -gf-error: #FF6B6B;
+    -gf-error-fondo: #2A1618;
+
+    /* Variables de Modena: con estas el resto de controles (scrolls, popups,
+       calendario, menus) se oscurecen solos */
+    -fx-base: #2A2E35;
+    -fx-background: -gf-fondo;
+    -fx-control-inner-background: #1A1D21;
+    -fx-control-inner-background-alt: #1F2227;
+    -fx-light-text-color: -gf-texto;
+    -fx-mid-text-color: #C5CBD3;
+    -fx-dark-text-color: -gf-sobre-neon;
+    -fx-accent: -gf-neon;
+    -fx-focus-color: -gf-neon;
+    -fx-faint-focus-color: -gf-neon-tenue;
+    -fx-selection-bar: -gf-neon;
+    -fx-selection-bar-non-focused: #2C5E44;
+    -fx-default-button: -gf-neon;
+    -fx-box-border: -gf-borde;
+    -fx-text-box-border: -gf-borde;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+
+.raiz {
+    -fx-background-color: -gf-fondo;
+}
+
+.label {
+    -fx-text-fill: -gf-texto;
+}
+
+/* ---------- Menus y barra de herramientas ---------- */
+.menu-bar {
+    -fx-background-color: -gf-superficie;
+    -fx-border-color: transparent transparent -gf-borde transparent;
+}
+
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:showing {
+    -fx-background-color: -gf-hover;
+}
+
+.context-menu {
+    -fx-background-color: -gf-superficie-2;
+    -fx-border-color: -gf-borde;
+}
+
+.menu-item:focused {
+    -fx-background-color: -gf-neon;
+}
+
+.menu-item:focused > .label {
+    -fx-text-fill: -gf-sobre-neon;
+}
+
+.barra-herramientas {
+    -fx-background-color: -gf-superficie;
+    -fx-border-color: transparent transparent -gf-borde transparent;
+    -fx-padding: 6 14 6 14;
+    -fx-spacing: 6;
+}
+
+.barra-herramientas .button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 10;
+    -fx-graphic-text-gap: 8;
+    -fx-text-fill: -gf-texto;
+}
+
+.barra-herramientas .button:hover {
+    -fx-background-color: -gf-hover;
+}
+
+.icono {
+    -fx-fill: -gf-neon;
+    -fx-scale-x: 0.85;
+    -fx-scale-y: 0.85;
+}
+
+/* Las opciones destructivas de los menus se distinguen en rojo */
+.menu-peligro .label {
+    -fx-text-fill: -gf-error;
+}
+
+.menu-peligro:focused {
+    -fx-background-color: -gf-error;
+}
+
+.menu-peligro:focused .label {
+    -fx-text-fill: -gf-sobre-neon;
+}
+
+/* ---------- Tarjetas y textos ---------- */
+.tarjeta {
+    -fx-background-color: -gf-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -gf-borde;
+    -fx-border-radius: 10;
+    -fx-padding: 20 24 20 24;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -gf-texto;
+    -fx-border-color: transparent transparent -gf-neon transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 0 0 4 0;
+}
+
+.titulo-2 {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.texto-secundario {
+    -fx-text-fill: -gf-texto-secundario;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .combo-box, .date-picker, .combo-box-base {
+    -fx-background-radius: 6;
+}
+
+.text-field {
+    -fx-prompt-text-fill: #8A939E;
+    -fx-highlight-fill: -gf-neon;
+    -fx-highlight-text-fill: -gf-sobre-neon;
+}
+
+.combo-box-base {
+    -fx-background-color: -gf-borde, #1A1D21;
+    -fx-background-insets: 0, 1;
+}
+
+.combo-box-base:hover {
+    -fx-background-color: -gf-neon, #1A1D21;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -gf-texto;
+}
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -gf-neon;
+    -fx-text-fill: -gf-sobre-neon;
+}
+
+/* Casillas y botones de opcion: al marcarlos se encienden en verde */
+.check-box > .box,
+.radio-button > .radio {
+    -fx-background-color: #6B7480, #1A1D21;
+    -fx-background-insets: 0, 1.5;
+}
+
+.check-box > .box {
+    -fx-background-radius: 4, 3;
+}
+
+.radio-button > .radio {
+    -fx-background-radius: 1em, 1em;
+}
+
+.check-box:hover > .box,
+.radio-button:hover > .radio {
+    -fx-background-color: -gf-neon, #1A1D21;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: -gf-neon;
+    -fx-background-insets: 0;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: -gf-sobre-neon;
+}
+
+.radio-button:selected > .radio {
+    -fx-background-color: -gf-neon, #1A1D21;
+    -fx-background-insets: 0, 2;
+}
+
+.radio-button:selected > .radio > .dot {
+    -fx-background-color: -gf-neon;
+}
+
+.check-box, .radio-button {
+    -fx-text-fill: -gf-texto;
+}
+
+.campo-error,
+.date-picker.campo-error > .text-field,
+.combo-box.campo-error {
+    -fx-border-color: -gf-error;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+.list-view {
+    -fx-background-color: #1A1D21;
+    -fx-background-radius: 6;
+    -fx-border-color: -gf-borde;
+    -fx-border-radius: 6;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -gf-texto;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: -gf-hover;
+}
+
+/* ---------- Mensaje de error ---------- */
+.banner-error {
+    -fx-background-color: -gf-error-fondo;
+    -fx-border-color: -gf-error;
+    -fx-border-width: 0 0 0 4;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14 10 12;
+}
+
+.banner-error-icono {
+    -fx-background-color: -gf-error;
+    -fx-background-radius: 12;
+    -fx-text-fill: -gf-sobre-neon;
+    -fx-font-weight: bold;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-alignment: center;
+}
+
+.banner-error-titulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: -gf-error;
+}
+
+.banner-error-texto {
+    -fx-text-fill: -gf-texto;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.boton-primario {
+    -fx-background-color: -gf-neon;
+    -fx-text-fill: -gf-sobre-neon;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-padding: 10 28 10 28;
+    -fx-effect: dropshadow(gaussian, #3DFF8C66, 16, 0.25, 0, 0);
+}
+
+.boton-primario:hover {
+    -fx-background-color: -gf-neon-claro;
+    -fx-effect: dropshadow(gaussian, #3DFF8C99, 22, 0.35, 0, 0);
+}
+
+/* Destructiva: discreta (sin relleno), en rojo y separada de la principal */
+.boton-peligro {
+    -fx-background-color: transparent;
+    -fx-border-color: -gf-error;
+    -fx-border-radius: 6;
+    -fx-text-fill: -gf-error;
+    -fx-padding: 8 16 8 16;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: -gf-error-fondo;
+}
+
+/* Boton "Si" de los dialogos de confirmacion destructivos */
+.boton-peligro-solido {
+    -fx-background-color: -gf-error;
+    -fx-text-fill: -gf-sobre-neon;
+    -fx-font-weight: bold;
+}
+
+.botonera {
+    -fx-border-color: -gf-borde transparent transparent transparent;
+    -fx-padding: 14 0 0 0;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-background-color: #1A1D21;
+    -fx-background-radius: 6;
+    -fx-border-color: -gf-borde;
+    -fx-border-radius: 6;
+}
+
+.table-view .column-header,
+.table-view .filler,
+.table-view .column-header-background {
+    -fx-background-color: -gf-superficie-2;
+}
+
+.table-view .column-header {
+    -fx-border-color: transparent -gf-borde -gf-neon transparent;
+    -fx-border-width: 0 1 2 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -gf-texto;
+}
+
+.table-row-cell {
+    -fx-background-color: #1A1D21;
+    -fx-table-cell-border-color: -gf-borde;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #1F2227;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: -gf-hover;
+}
+
+.table-row-cell .text {
+    -fx-fill: -gf-texto;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -gf-neon;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -gf-sobre-neon;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -gf-texto-secundario;
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #3A4048;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -gf-neon;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Tooltips y dialogos ---------- */
+.tooltip {
+    -fx-background-color: -gf-superficie-2;
+    -fx-text-fill: -gf-texto;
+    -fx-border-color: -gf-neon;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.dialog-pane {
+    -fx-background-color: -gf-superficie;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -gf-superficie-2;
+    -fx-border-color: transparent transparent -gf-neon transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.dialog-pane > .header-panel .label,
+.dialog-pane > .content.label {
+    -fx-text-fill: -gf-texto;
+}
+
+/* ---------- Barra de estado ---------- */
+.barra-estado {
+    -fx-background-color: -gf-superficie;
+    -fx-border-color: -gf-borde transparent transparent transparent;
+    -fx-padding: 6 20 6 20;
+}
+
+.estado-ok {
+    -fx-text-fill: -gf-neon;
+}
+
+.estado-aviso {
+    -fx-text-fill: -gf-error;
+    -fx-font-weight: bold;
+}
+
+/* Mensaje de cada campo con error, al pasar el raton por encima */
+.tooltip-error {
+    -fx-background-color: -gf-error-fondo;
+    -fx-border-color: -gf-error;
+    -fx-text-fill: -gf-texto;
+}
