@@ -1,0 +1,13 @@
+﻿LICENCIA DE USO DE GYMFIT MANAGER 1.0
+
+Copyright 2026 Sandro Sanvicente Sánchez
+
+Este programa se ha desarrollado como práctica de la asignatura Desarrollo de Interfaces del ciclo de Desarrollo de Aplicaciones Multiplataforma en MEDAC.
+
+Se permite instalar y utilizar GymFit Manager de forma gratuita en los equipos de recepción de la cadena GymFit para dar de alta y gestionar socios.
+
+No se permite vender el programa ni distribuir versiones modificadas sin el permiso del autor.
+
+El programa se entrega tal cual, sin garantías de ningún tipo. El autor no se hace responsable de la pérdida de datos ni de otros daños derivados de su uso.
+
+Al continuar con la instalación, aceptas estas condiciones.
